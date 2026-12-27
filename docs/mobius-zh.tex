@@ -1,0 +1,296 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=26mm,bottom=27mm,left=29mm,right=29mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xeCJK,xcolor,booktabs,hyperref}
+\usepackage{fancyhdr}
+\IfFontExistsTF{STSong}{
+  \setCJKmainfont[BoldFont=STZhongsong,ItalicFont=STKaiti,Scale=.95]{STSong}
+}{\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,Scale=.95]{FandolSong-Regular.otf}}
+\definecolor{ink}{RGB}{18,55,104}
+\definecolor{quiet}{RGB}{79,88,103}
+\hypersetup{unicode=true,hypertexnames=false,colorlinks=true,allcolors=ink,
+ pdftitle={布尔函数的 Möbius 模式复杂度：精确极值与单向通信复杂度},
+ pdfauthor={Zhongshu Li},pdfsubject={组合数学与单向通信复杂度},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{quiet}李忠恕}
+\fancyhead[R]{\small\color{quiet}布尔函数的 Möbius 模式复杂度}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{20pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.10}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘\quad 要}
+\newtheoremstyle{zh}{9pt plus 2pt}{6pt plus 2pt}{\normalfont}{}{\bfseries}{.}{.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{prop}[thm]{命题}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\F}{\mathcal F}
+\newcommand{\pat}{\operatorname{Pat}^{\mathrm M}}
+\newcommand{\spm}{\operatorname{spar}}
+\newcommand{\rk}{\operatorname{rank}_{\mathbb R}}
+\newcommand{\bits}{D^{\to}}
+\newcommand{\cceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\src}[1]{\unskip\nobreak\hspace{.06em}\textsuperscript{\normalfont\scriptsize\hyperlink{b#1}{[#1]}}}
+\newcommand{\repo}{https://github.com/CARL-JOSEPH-LEE/mobius-patterns}
+\newcommand{\rev}{\repo/blob/7f6c2a88097f75b05d77908f3eb643aa0bde0aa1}
+\newcommand{\lean}[2]{\href{\rev/Conjectures/LogRank/MobiusPatternMaximum.lean\#L#1}{#2}}
+\newcommand{\stacs}{https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.49/LIPIcs.STACS.2022.49.pdf}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{布尔函数的 Möbius 模式复杂度}{title}
+\begin{center}
+\vspace*{9pt}
+{\fontsize{21}{26}\selectfont 布尔函数的 Möbius 模式复杂度\par}
+\vspace{6pt}
+{\large 精确极值与单向通信复杂度\par}
+\vspace{13pt}
+{\large\hypersetup{urlcolor=black}\href{https://orcid.org/0009-0000-8241-0182}{李忠恕}\par}
+\vspace{2pt}
+{\normalsize\hypersetup{urlcolor=black}\href{https://www.goldbach.tech/}{Our Goldbach Community}\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+一个布尔函数的实多线性展开恰有 $s$ 个非零项。输入变化时，同时取值为 $1$ 的单项式能组成多少种不同的集合？我们证明其最大值恰为
+$2^{\lceil s/2\rceil}+2^{\lfloor s/2\rfloor}-1$。
+一个递归选择函数对每个 $s$ 都达到此界，因而否定了 Mande、Sanyal 与 Sherif 在 STACS 2022 提出的猜想~4.5。上界来自交封闭集合族的一个计数不等式，证明的关键是同时控制单元素成员的数目。作为推论，实秩为 $r\ge 2$ 的完整 AND 通信矩阵所需的确定性单向通信量最大为 $\lceil r/2\rceil+1$ 比特。精确极值及对猜想的否定已用 Lean~4 形式化。
+\end{abstract}
+\section{一个关于稀疏度的问题}
+设 $X$ 为有限集，把输入 $x\in\{0,1\}^X$ 与集合 $T=\{j:x_j=1\}$ 等同。每个布尔函数 $f:2^X\to\{0,1\}$ 都有唯一的实多线性展开
+\begin{equation}\label{exp}
+ f(T)=\sum_{i=1}^{s} c_i\,\mathbf{1}_{M_i\subseteq T},
+ \qquad M_i\subseteq X,\quad c_i\in\mathbb R\setminus\{0\}.
+\end{equation}
+其中 $M_i$ 两两不同。按基数递增的顺序，从 $f(T)$ 中减去所有真子集的系数之和，就能依次确定各项系数。称 $s=\spm(f)$ 为稀疏度，非零常数项也计入其中。记 $[s]=\{1,\ldots,s\}$，分别定义输入 $T$ 的模式及函数 $f$ 的模式复杂度为
+\[
+ P_f(T)=\{i\in[s]:M_i\subseteq T\},\qquad
+ \pat(f)=|\{P_f(T):T\subseteq X\}|.
+\]
+模式记录哪些单项式取值为 $1$。函数值相同的两个输入也可能具有不同的模式。
+
+Mande、Sanyal 与 Sherif 引入该参数来研究单向通信\src{1}。在论文长版的命题~4.4 中，他们证明 $\log_2\pat(f)\le 1+(\log_2 6)s/3$。他们进一步在会议版\href{\stacs\#page=14}{猜想~4.5}（长版猜想~4.7）中提出，存在常数 $\delta>0$，使得所有充分大的 $s$ 都满足 $\log_2\pat(f)\le s^{1-\delta}$。下面的精确公式表明，左端的最大值为 $s/2+O(1)$。
+\begin{thm}\label{main}
+对任意整数 $s\ge0$，允许有限变量集 $X$ 任意变化，则
+\begin{equation}\label{max}
+ \max_{\spm(f)=s}\pat(f)
+ =2^{\lceil s/2\rceil}+2^{\lfloor s/2\rfloor}-1.
+\end{equation}
+达到最大值的函数可取所有非零系数均为 $1$ 或 $-1$。
+\end{thm}
+
+\newpage
+\section{一个选择开关给出的下界}\label{selector}
+给定布尔函数 $f$，引入两个新变量 $z,v$，令
+\begin{equation}\label{switch}
+ \Phi(f)=(1-z)v+zf=v-zv+zf.
+\end{equation}
+当 $z=0$ 时，输出新输入 $v$；当 $z=1$ 时，输出旧函数 $f$。第二种情形揭示了模式数增长的原因。此时 $v$ 和 $zv$ 对输出的贡献相互抵消，但二者仍然同时记录了 $v$ 的取值。于是每个旧模式都能产生两个新模式。
+
+\begin{prop}\label{grow}
+若 $f$ 的稀疏度为 $s$ 且 $f(\varnothing)=0$，则
+\[
+ \spm(\Phi(f))=s+2,\qquad \pat(\Phi(f))=2\pat(f)+1.
+\]
+\end{prop}
+\begin{proof}
+旧单项式乘以 $z$ 后仍然互异，且都不含 $v$，故与两个新单项式不同。当 $z=1$ 时，模式由前两位 $00$ 或 $11$ 及任意旧模式组成。当 $z=0$ 时，所有旧项都失活，只可能出现 $00$ 或 $10$ 后接全零串。由于 $f$ 没有常数项，空输入实现旧的全零模式，故上述两种情形恰好重合一次。
+\end{proof}
+
+\hd{四项的例子}从零函数连续应用两次式~\eqref{switch}，得到
+$f_4=v-zv+zu-zyu$。依次用四位表示 $v,zv,zu,zyu$ 的取值。下表按开关和数据位分组，末列只计新模式。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+输入条件 & 可实现的模式 & 新增模式数\\
+\midrule
+$z=1,\ v=0$ & $0000,\ 0010,\ 0011$ & $3$\\
+$z=1,\ v=1$ & $1100,\ 1110,\ 1111$ & $3$\\
+$z=0$ & $\textcolor{quiet}{0000},\ 1000$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+在最后一行，$0000$ 已在第一行出现。四项共有十六个候选模式，选择开关实现了七个。下两节将证明，任何四项展开都无法实现第八个模式。
+
+\hd{所有稀疏度的构造}取 $f_0=0$、$f_1=x_1$，递归定义 $f_{s+2}=\Phi(f_s)$，每次使用新的变量。各函数在空输入处取零，非零系数始终为 $\pm1$。初始模式数分别为 $1,2$，由命题~\ref{grow} 得
+\[
+ \pat(f_{2k})=2^{k+1}-1,\qquad
+ \pat(f_{2k+1})=3\cdot 2^k-1 \qquad(k\ge0).
+\]
+这就证明了定理~\ref{main} 的下界。
+\begin{cor}\label{refute}
+对任意 $C>0$、$\delta>0$，存在任意大的偶数 $s$ 以及稀疏度为 $s$ 的布尔函数 $f$，使得 $\pat(f)>2^{C s^{1-\delta}}$。
+\end{cor}
+\begin{proof}
+取任意充分大的偶数 $s$ 使得 $s^\delta>2C$。由偶数情形的公式，
+\[
+ \log_2\pat(f_s)=\log_2(2^{s/2+1}-1)\ge s/2>C s^{1-\delta}.\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{交封闭集合族与单元素成员}\label{families}
+令 $\F=\{P_f(T):T\subseteq X\}$。由单项式的定义，
+\[
+ P_f(T\cap U)=P_f(T)\cap P_f(U),
+\]
+故 $\F$ 对两两求交封闭。布尔取值条件又限制了同一对成员之间能出现哪些集合。以下将这一限制写成与系数无关的形式。
+
+\begin{lem}\label{interval}
+设 $\F$ 中每个成员 $A$ 的权重 $\sum_{i\in A}c_i$ 均为 $0$ 或 $1$，且每个 $c_i$ 非零。若 $A,B\in\F$ 且 $A\subseteq B$，则
+\begin{equation}\label{cond}
+ \bigl(\forall i\in B\setminus A,\ A\cup\{i\}\in\F\bigr)
+ \quad\Longrightarrow\quad |B\setminus A|\le1 .
+\end{equation}
+\end{lem}
+\begin{proof}
+记 $A$ 的权重为 $u$。若左侧成立，则对每个 $i\in B\setminus A$，加入 $i$ 必使权重从 $u$ 变为 $1-u$，因而 $c_i=1-2u$。于是 $B$ 的权重为 $u+|B\setminus A|(1-2u)$。无论 $u=0$ 还是 $u=1$，该权重属于 $\{0,1\}$ 都要求 $|B\setminus A|\le1$。
+\end{proof}
+
+对式~\eqref{exp} 的模式族，引理的权重条件恰好来自 $f(T)\in\{0,1\}$。归纳时，分拆后的集合族未必带有原来的权重，但条件~\eqref{cond} 仍然成立。以下设
+\[
+ a_n=2^{\lceil n/2\rceil},\qquad b_n=2^{\lfloor n/2\rfloor},\qquad
+ G_n=a_n+b_n,\qquad M(n,t)=G_n-2^{-t}a_n .
+\]
+\begin{thm}\label{family}
+设 $\F$ 是 $n$ 元集上的交封闭集合族，满足条件~\eqref{cond}。若 $\F$ 中至多有 $t$ 个单元素集合，$t\ge1$ 为整数，则
+\begin{equation}\label{budget}
+ |\F|\le M(n,t),\qquad
+ |\F|\le G_n-2^{\max\{0,\lceil n/2\rceil-t\}}.
+\end{equation}
+特别地，任何这样的集合族都有 $|\F|\le G_n-1$。
+\end{thm}
+
+第二个不等式来自第一个不等式的取整。取 $t=n+1$ 即得最后的估计。分拆一个集合族时，一支中新出现的单元素成员会限制另一支的可用坐标数。这正是引入参数 $t$ 的原因。
+
+\hd{取等的必要条件}若 $s\ge3$ 且 $\pat(f)=G_s-1$，则至少有 $\lceil s/2\rceil$ 个支撑集 $M_i$ 在包含关系下极小。事实上，令 $t$ 为单元素模式数与 $1$ 的较大者。由~\eqref{budget} 得 $t\ge\lceil s/2\rceil>1$。而 $\{i\}$ 是可实现的模式，当且仅当 $M_i$ 不包含其他支撑集。必要性由定义可见，充分性只需令 $T=M_i$。
+
+\hd{归纳准备}对非空集合 $D$，将包含 $D$ 的成员各自删去 $D$，得到的集合族仍对交封闭且满足~\eqref{cond}。事实上，只需在检验~\eqref{cond} 时把 $D$ 加回每个集合。与 $D$ 不交的成员组成的子族也满足这两个条件。若每个成员都包含 $D$ 或与它不交，这两支的大小之和恰为 $|\F|$。
+
+称坐标 $j$ \emph{强制} $D$，若每个含 $j$ 的成员都包含 $D$。此时与 $D$ 不交的分支可以删去坐标 $j$。下面将反复使用
+\begin{equation}\label{ident}
+ a_nb_n=2^n,\quad b_n\le a_n\le 2b_n,\quad
+ M(n+2,t)=2M(n,t),\quad M(n+1,1)=G_n .
+\end{equation}
+此外 $M(n,t)=(1-2^{-t})a_n+b_n$ 随 $n$ 单调不减。
+
+\newpage
+\section{精确上界的证明}\label{upper}
+\begin{proof}[定理 \ref{family} 的证明]
+对 $n$ 作强归纳，同时处理所有 $t\ge1$。当 $n=0$ 时，$|\F|\le1$。若有坐标从未出现，删去它后由单调性即得结论。以下假设每个坐标都出现。
+
+\hd{情形一：存在大小至少为二的极小非空成员 $D$}由交封闭性，任一成员与 $D$ 的交只能是 $\varnothing$ 或 $D$。记 $p=n-|D|$，在 $D$ 外有 $r$ 个坐标强制 $D$，令 $m=p-r$。不含 $D$ 的一支只用到 $m$ 个坐标，单元素成员至多 $t$ 个。
+
+含 $D$ 的一支删去 $D$ 后，若出现单元素成员 $\{j\}$，则 $D\cup\{j\}\in\F$。除非 $j$ 强制 $D$，否则存在含 $j$ 但与 $D$ 不交的成员。将它与 $D\cup\{j\}$ 相交即得 $\{j\}\in\F$。故这一支的单元素成员至多 $t+r$ 个。归纳给出
+\[
+ |\F|\le M(p,t+r)+M(m,t).
+\]
+令 $P=a_p,\ Q=b_p,\ x=a_m,\ y=b_m,\ \lambda=2^{-t}$。由 $2^rxy=PQ$，展开得
+\begin{align*}
+ &2M(p,t)-M(p,t+r)-M(m,t)\\
+ &\qquad=(1-2\lambda)(P-x)+(1-\lambda x/Q)(Q-y)\ge0.
+\end{align*}
+最后一步用到 $x\le P\le2Q$、$y\le Q$ 和 $\lambda\le1/2$。由~\eqref{ident} 得 $|\F|\le M(p+2,t)\le M(n,t)$。
+
+\hd{情形二：所有极小非空成员都是单元素集合}若每个单元素集合都属于 $\F$，则不可能有大小至少为二的成员 $B$。否则取其中两个不同的单元素集合相交得到空集，再对 $\varnothing,B$ 用~\eqref{cond} 即得矛盾。此时 $t\ge n$，故 $|\F|\le n+1\le M(n,t)$，这里用了 $G_n\ge n+2$ 及 $a_n\le2^t$。
+
+否则，取 $j$ 使 $\{j\}\notin\F$。所有含 $j$ 的成员之交含有某个极小非空成员 $\{i\}$，故 $i\ne j$。设有 $d\ge1$ 个异于 $i$ 的坐标强制 $\{i\}$，记 $m=n-1-d$。不含 $i$ 的一支只有 $m$ 个可用坐标，单元素成员至多 $t-1$ 个。含 $i$ 的一支删去 $i$ 后至多有 $d$ 个单元素成员。事实上，若 $\{i,k\}\in\F$，则 $\{k\}\notin\F$，否则如上违反~\eqref{cond}。于是 $k$ 必强制 $\{i\}$，否则相交会产生 $\{k\}$。
+
+若 $t=1$，则 $\{i\}$ 是唯一极小非空成员，每个非空成员都包含 $i$。由归纳的无条件估计，
+$|\F|\le1+(G_{n-1}-1)=M(n,1)$。若 $t\ge2$，令 $u=a_n,\ x=a_m,\ y=b_m,\ \lambda=2^{-t}$。由 $2^{d+1}xy=a_nb_n$ 及 $a_{n-1}=b_n,\ b_{n-1}=u/2$ 得
+\[
+ M(n,t)-M(n-1,d)-M(m,t-1)
+ =\left(1-\frac{2x}{u}\right)\left((\tfrac12-\lambda)u-y\right).
+\]
+因 $m\le n-2$，有 $2x\le u$。等号成立时右端为零。若 $2x<u$，因二者都是二的幂，故 $y\le x\le u/4$，而 $\lambda\le1/4$。所以乘积总非负。归纳给出
+\[
+ |\F|\le M(n-1,d)+M(m,t-1)\le M(n,t).\qedhere
+\]
+\end{proof}
+\noindent 对 $\F=\{P_f(T):T\subseteq X\}$ 应用引理~\ref{interval} 与定理~\ref{family}，得到 $\pat(f)\le G_s-1$。结合第~\ref{selector} 节的构造，定理~\ref{main} 得证。
+
+\newpage
+\section{单向通信的精确代价}\label{comm}
+设 Alice 与 Bob 分别持有 $T,U\subseteq X$。Alice 发出一条定长二进制消息，Bob 必须据此和自己的输入准确求出 $f(T\cap U)$。记最少所需比特数为 $\bits(f\circ\mathrm{AND})$。矩阵
+\[
+ A_f=\bigl(f(T\cap U)\bigr)_{T,U\subseteq X}
+\]
+包含全部行列。不同的行数决定 Alice 必须区分多少种情况，而实秩决定展开式中有多少个非零项。下面给出这两个已知事实的简短证明。
+
+\begin{lem}\label{rows}
+矩阵 $A_f$ 的实秩为 $\spm(f)$，不同的行数为 $\pat(f)$。因此
+\[
+ \bits(f\circ\mathrm{AND})=\cceil{\log_2\pat(f)} .
+\]
+\end{lem}
+\begin{proof}
+秩等式见 Buhrman 与 de Wolf\src{2}，行数与单向通信的关系见文献\src{1}的断言~4.1。以所有子集为指标，置 $Z_{T,M}=\mathbf1_{M\subseteq T}$。令 $D$ 为对角矩阵，在 $M_i$ 处的对角元为 $c_i$，其余为零。则
+\begin{equation}\label{factor}
+ A_f=ZDZ^{\mathsf T}.
+\end{equation}
+按基数递增排列，$Z$ 为下三角矩阵且对角元全为 $1$。因此 $\rk A_f=\rk D=s$。又因为 $Z^{\mathsf T}$ 可逆，$A_f$ 的两行相等当且仅当 $ZD$ 的对应两行相等。后者在 $M_i$ 处的元素为 $c_i\mathbf1_{i\in P_f(T)}$，恰好由模式区分。
+
+不同行必须对应不同的消息，否则 Bob 在某一列上无法区分两个答案。反过来，Alice 发送所在行的类型编号就足够，故最短定长消息有 $\cceil{\log_2\pat(f)}$ 位。
+\end{proof}
+
+\begin{cor}\label{ccsharp}
+在所有满足 $\rk A_f=r$ 的完整布尔 AND 矩阵中，
+\[
+ \max \bits(f\circ\mathrm{AND})
+ =\begin{cases}
+ 0,&r=0,\\
+ 1,&r=1,\\
+ \lceil r/2\rceil+1,&r\ge2 .
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+由定理~\ref{main} 和引理~\ref{rows}，最多有 $G_r-1$ 种行，且上界可达。$r=0,1$ 时分别有 $1$ 和 $2$ 种行。$r\ge2$ 时 $b_r\ge2$ 且 $b_r\le a_r$，所以
+$a_r<G_r-1\le2a_r$。取以二为底的对数再向上取整即得结论。
+\end{proof}
+
+\hd{为什么方向重要}令 $s=2k$。在第~\ref{selector} 节的构造中，把 $k$ 个开关从外向内编号。Alice 把所有开关位设为 $1$，自由选择 $k$ 个数据位。若要读第 $j$ 个数据位，Bob 将前 $j-1$ 个开关设为 $1$，第 $j$ 个设为 $0$，再将第 $j$ 个数据位设为 $1$。对两输入逐位取交后，恰好选中 Alice 的第 $j$ 个数据位。Alice 事先不知道要读哪一位，故单向消息至少需要 $k$ 比特。若允许 Bob 先告知位置，这个受限任务只需 $\lceil\log_2 k\rceil+1$ 比特（$k\ge1$）。上面的极值结论只涉及单向模型。
+
+\newpage
+\section{与对称矩阵极值问题的关系}\label{history}
+把 $A_f$ 中每种非零行保留一个代表，并保留相同指标的列，得到对称矩阵 $B$。由于矩阵对称，移去的每一列都是零列或某个保留列的副本。因此保留行之间的差异不会消失，秩也保持不变。这样得到的 $B$ 没有零行，也没有重复行。
+
+Kotlov 与 Lovász 研究了给定秩的简单图可以有多少个不同的邻域\src{3}。Haemers 与 Peeters 将相应的数量级上界推广到对角元任意的对称零一矩阵\src{4}。他们的定理~2.1 已蕴含 $\pat(f)=O(2^{s/2})$，因为从 $B$ 恢复行类型时至多补回一个零行。定理~\ref{main} 确定了完整 AND 矩阵在每个秩上的精确值。
+
+\hd{两种递推的对应}文献\src{4}的命题~2.2 给出了阶数 $G_s-2$ 的例子。其第~5 页的递推矩阵正好出现在式~\eqref{switch} 中。对 $f(\varnothing)=0$ 的函数，设 $B$ 为上述约化矩阵。按 $(z,v)=(1,0),(1,1)$ 各取一份旧的非零类型，再取 $(0,1)$ 的类型和 $(1,1)$ 下以空集为代表的旧零行类型，得到
+\begin{equation}\label{block}
+ B'=
+ \begin{pmatrix}
+ B&B&\mathbf0&\mathbf0\\
+ B&B&\mathbf1&\mathbf0\\
+ \mathbf0^{\mathsf T}&\mathbf1^{\mathsf T}&1&1\\
+ \mathbf0^{\mathsf T}&\mathbf0^{\mathsf T}&1&0
+ \end{pmatrix}.
+\end{equation}
+若两边的 $z$ 均为 $1$，矩阵元由旧函数决定；否则它等于两边 $v$ 的乘积。这解释了每一个分块。由此，已有的矩阵递推可以在完整布尔立方体上实现。另一方面，本文的精确上界依赖模式族的交封闭性，因而不能直接推广到任意对称零一矩阵。
+
+\hd{形式化与复现}在\href{\repo}{配套仓库}中，Lean~4 证明了\lean{536}{带单元素约束的估计}、\lean{828}{极值的可达性}、\lean{863}{精确上界与下界}及\href{\rev/Paper/Refutation.lean\#L24}{推论~\ref{refute}}。另有\href{\rev/Paper/Rows.lean\#L67}{行数等式}和\href{\rev/Paper/Rows.lean\#L81}{比特数所用的幂界}。矩阵分解~\eqref{factor}、通信编码与式~\eqref{block} 的论证见正文。
+
+\hd{致谢}感谢\href{https://www.goldbach.tech/}{Our Goldbach 社区}提供研究与形式化验证平台。OpenAI Codex 参与了数学研究、Lean 形式化及文稿撰写。
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begingroup\footnotesize
+\newcommand{\entry}[1]{\par\smallskip\noindent\hangindent=1.95em\makebox[1.95em][l]{\hypertarget{b#1}{[#1]}}}
+\entry{1}N. S. Mande, S. Sanyal, and S. Sherif.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2022.49}{One-Way Communication Complexity and Non-Adaptive Decision Trees}.
+\emph{STACS 2022}, LIPIcs 219, 49:1--49:24, 2022.
+\href{https://arxiv.org/pdf/2105.01963v3\#page=20}{全文版，arXiv:2105.01963v3}.
+\entry{2}H. Buhrman and R. de Wolf.
+\href{https://arxiv.org/abs/cs/9910010}{Communication Complexity Lower Bounds by \mbox{Polynomials}}.
+\emph{Proceedings of the 16th Annual IEEE Conference on Computational Complexity}, 120--130, 2001.
+\entry{3}A. Kotlov and L. Lov\'asz. \href{https://lovasz.web.elte.hu/morepapers/rsize.pdf}{The rank and size of graphs}.
+\emph{Journal of Graph Theory} 23(2), 185--189, 1996.
+\entry{4}W. H. Haemers and M. J. P. Peeters.
+\href{https://emis.de/ft/34073}{The maximum order of reduced square $(0,1)$-matrices with a given rank}.
+\emph{Electronic Journal of Linear Algebra} 24, 3--6, 2012.
+\par\endgroup
+\end{document}

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "如使用本仓库中的论文或形式化证明，请注明作者、标题与所用版本。"
+title: "布尔函数的 Möbius 模式复杂度：精确极值与单向通信复杂度"
+authors:
+  - family-names: "Li"
+    given-names: "Zhongshu"
+    orcid: "https://orcid.org/0009-0000-8241-0182"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/CARL-JOSEPH-LEE/mobius-patterns"
+keywords:
+  - 布尔函数
+  - 组合数学
+  - 通信复杂度
+  - 形式化证明

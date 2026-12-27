@@ -1,0 +1,8 @@
+Möbius 模式复杂度
+李忠恕（Zhongshu Li），2026 年。研究、形式化与写作有 OpenAI Codex 协助。
+
+Conjectures/LogRank/MobiusPatternMaximum.lean 逐字节保留 Goldbach Proofs 已发布的源码，遵循原项目 Apache-2.0 许可。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean
+SHA-256  7417f69060dd18bcc865673eebe41ae562a3b33a00421949747f4010a27873d0
+
+Lean 工具链和依赖版本沿用 Goldbach Proofs。Paper/Refutation.lean 是研究期间独立编译的应用，Paper/Rows.lean 补充矩阵行数和二进制位数的证明。仓库代码使用 Apache-2.0 许可，论文正文、排版源文件和插图保留作者权利。所引既有结果见论文参考文献。

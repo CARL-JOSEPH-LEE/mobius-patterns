@@ -48,6 +48,7 @@ Goldbach file or to the canonical real expansion of the supplied function. -/
 #print axioms MobiusPaper.indexing
 #print axioms MobiusPaper.two_messages
 #print axioms MobiusPaper.separation
+#print axioms MobiusPaper.restricted_protocol
 
 -- Reduced matrices
 #print axioms MobiusPaper.representatives

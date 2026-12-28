@@ -109,4 +109,34 @@ theorem separation (k : ℕ) (hk : 1 ≤ k) :
   obtain ⟨Y,dy,fy,f,opt,s⟩ := build k
   exact ⟨Y,dy,fy,f,opt,s,even_cost opt hk,two_messages s⟩
 
+/-- In the restricted indexing task, Bob names a position, and Alice's
+reply is just one bit. Even on these inputs a one-way message must carry
+k bits. This is a different protocol from the one for arbitrary inputs. -/
+theorem restricted_protocol {k : ℕ} {f : Fn X} (h : Switches k f) (hk : 1 ≤ k) :
+    ∃ (A : Word k → Cube X) (B : Fin k → Cube X)
+      (ask : Fin k → Word (Nat.clog 2 k)) (reply : Word k → Word (Nat.clog 2 k) → Bool),
+      (∀ w i, f (A w ∩ B i) = if w i then 1 else 0) ∧
+      (∀ w i, reply w (ask i) = w i) ∧
+      ∀ (n : ℕ) (send : Word k → Word n) (read : Word n → Fin k → ℝ),
+        (∀ w i, read (send w) i = f (A w ∩ B i)) → k ≤ n := by
+  obtain ⟨A,B,selectBit⟩ := indexing h
+  have : Nonempty (Fin k) := ⟨⟨0,hk⟩⟩
+  obtain ⟨enc⟩ := Function.Embedding.nonempty_of_card_le
+    (show Fintype.card (Fin k) ≤ Fintype.card (Word (Nat.clog 2 k)) by
+      rw [Fintype.card_fin,word_card]
+      exact Nat.le_pow_clog (by decide) _)
+  refine ⟨A,B,enc,fun w m => w (Function.invFun enc m),selectBit,?_,?_⟩
+  · intro w i
+    simp [Function.leftInverse_invFun enc.injective i]
+  · intro n send read ok
+    have hi : Function.Injective send := by
+      intro w v eq
+      funext i
+      have same := congrArg (fun m => read m i) eq
+      rw [ok,ok,selectBit,selectBit] at same
+      cases hw : w i <;> cases hv : v i <;> first | rfl | simp [hw,hv] at same
+    have bound := Fintype.card_le_of_injective send hi
+    rw [word_card,word_card] at bound
+    exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp bound
+
 end MobiusPaper

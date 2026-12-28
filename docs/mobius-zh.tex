@@ -37,7 +37,8 @@
 \newcommand{\src}[1]{\unskip\nobreak\hspace{.06em}\textsuperscript{\normalfont\scriptsize\hyperlink{b#1}{[#1]}}}
 \newcommand{\repo}{https://github.com/CARL-JOSEPH-LEE/mobius-patterns}
 \newcommand{\rev}{\repo/blob/7f6c2a88097f75b05d77908f3eb643aa0bde0aa1}
-\newcommand{\lean}[2]{\href{\rev/Conjectures/LogRank/MobiusPatternMaximum.lean\#L#1}{#2}}
+\newcommand{\lean}[2]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean\#L#1}{#2}}
+\newcommand{\supplean}[3]{\href{\repo/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/#1.lean\#L#2}{#3}}
 \newcommand{\stacs}{https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.49/LIPIcs.STACS.2022.49.pdf}
 \begin{document}
 \thispagestyle{plain}
@@ -272,7 +273,7 @@ Kotlov 与 Lovász 研究了给定秩的简单图可以有多少个不同的邻�
 \end{equation}
 若两边的 $z$ 均为 $1$，矩阵元由旧函数决定；否则它等于两边 $v$ 的乘积。这解释了每一个分块。由此，已有的矩阵递推可以在完整布尔立方体上实现。另一方面，本文的精确上界依赖模式族的交封闭性，因而不能直接推广到任意对称零一矩阵。
 
-\hd{形式化与复现}在\href{\repo}{配套仓库}中，Lean~4 证明了\lean{536}{带单元素约束的估计}、\lean{828}{极值的可达性}、\lean{863}{精确上界与下界}及\href{\rev/Paper/Refutation.lean\#L24}{推论~\ref{refute}}。另有\href{\rev/Paper/Rows.lean\#L67}{行数等式}和\href{\rev/Paper/Rows.lean\#L81}{比特数所用的幂界}。矩阵分解~\eqref{factor}、通信编码与式~\eqref{block} 的论证见正文。
+\hd{形式化与复现}Goldbach 的 Lean~4 原始证明给出了\lean{863}{精确极值}、\lean{828}{带符号的取等构造}及\lean{515}{单元素约束下的上界}与其\lean{536}{整数形式}。\href{\repo}{配套仓库}另证了\href{\rev/Paper/Refutation.lean\#L24}{猜想的否定}、\href{\rev/Paper/Rows.lean\#L67}{行数等式}及\href{\rev/Paper/Rows.lean\#L81}{幂次界}。补充证明覆盖\supplean{Selector}{135}{选择器递推}、\supplean{Extremizers}{62}{逐阶取等}、\supplean{Results}{17}{区间引理}、\supplean{Minimal}{30}{取等必要条件}与\supplean{Extremizers}{83}{$t=1$ 的例子}，以及\supplean{Rank}{90}{矩阵分解}、\supplean{Communication}{57}{单向通信极值}、\href{\repo/blob/880ff9624510ec5dce2ce5d369d5f971bbb52b4a/Paper/Interaction.lean\#L115}{受限读位协议}、\supplean{Interaction}{98}{全输入协议}和\supplean{Blocks}{147}{分块递推}。
 
 \hd{致谢}感谢\href{https://www.goldbach.tech/}{Our Goldbach 社区}提供研究与形式化验证平台。OpenAI Codex 参与了数学研究、Lean 形式化及文稿撰写。
 

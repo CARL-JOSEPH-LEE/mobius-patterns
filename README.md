@@ -2,7 +2,7 @@
 
 **一个布尔函数只有两个可能的输出，但组成它的四个单项式，能留下七种不同的取值记录。为什么恰好是七种？**
 
-[阅读中文论文](docs/mobius-zh.pdf) · [查看排版源码](docs/mobius-zh.tex) · [查看极值定理的形式化证明](Conjectures/LogRank/MobiusPatternMaximum.lean#L863) · [查看原猜想](https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.49/LIPIcs.STACS.2022.49.pdf#page=14)
+[阅读中文论文](docs/mobius-zh.pdf) · [查看排版源码](docs/mobius-zh.tex) · [查看极值定理的形式化证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L863) · [查看原猜想](https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.49/LIPIcs.STACS.2022.49.pdf#page=14)
 
 李忠恕 · [我们的哥德巴赫社区](https://www.goldbach.tech/)
 
@@ -44,16 +44,26 @@ $$
 
 ## 证明与正文如何对应？
 
-| 中文论文 | 可核查的 Lean 证明 |
-| --- | --- |
-| 定理 1.1，全部稀疏度的精确极值 | [平台采用的主定理](Conjectures/LogRank/MobiusPatternMaximum.lean#L863) |
-| 第二节，每个稀疏度都能取到等号 | [取值为正负一的系数构造](Conjectures/LogRank/MobiusPatternMaximum.lean#L828) |
-| 推论 2.2，排除指数中的幂次改进 | [由主定理推出反例](Paper/Refutation.lean#L24) |
-| 定理 3.2，带单元素约束的交封闭集合族界 | [归纳估计](Conjectures/LogRank/MobiusPatternMaximum.lean#L515) 和 [整数形式](Conjectures/LogRank/MobiusPatternMaximum.lean#L536) |
-| 引理 5.1，不同行数等于模式数 | [用最小的区分单项式恢复模式](Paper/Rows.lean#L29) 和 [行数等式](Paper/Rows.lean#L67) |
-| 推论 5.2，最大模式数所处的二进制区间 | [幂次上下界](Paper/Rows.lean#L81) |
+下表按论文顺序列出证明。Goldbach 已收录的结果链接到原始提交，补充证明链接到本仓库首次收录该声明的提交。
 
-正文用开关递推给出极值例子。Lean 先构造集合族，再把它实现为布尔函数。两条路线证明同一可达性结论。第三节的取等必要条件由整数形式直接推出。实秩分解、消息编码和历史构造的对应关系由论文给出数学证明。
+| 论文位置 | Lean 证明 |
+| --- | --- |
+| 第 1 节 · 展开与极值 | [展开存在性](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Rank.lean#L55) · [系数唯一性](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Rank.lean#L58) · [Goldbach 极值定理](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L863) · [直接对布尔函数取最大值](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Results.lean#L44) |
+| 命题 2.1 · 选择器 | [系数公式](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Selector.lean#L38) · [模式集合分解](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Selector.lean#L109) · [两条递推式](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Selector.lean#L135) · [四项七模式](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Results.lean#L61) |
+| 第 2 节 · 取等 | [Goldbach 的带符号构造](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L828) · [论文的逐阶构造](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Extremizers.lean#L62) · [偶数项](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Extremizers.lean#L72) · [奇数项](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Extremizers.lean#L77) |
+| 推论 2.2 · 否定原猜想 | [最初的幂次反例](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/7f6c2a88097f75b05d77908f3eb643aa0bde0aa1/Paper/Refutation.lean#L24) · [显式偶数项反例](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Extremizers.lean#L98) · [对数的增长阶](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Results.lean#L105) |
+| 引理 3.1 · 区间限制 | [Goldbach 中的交封闭情形](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L418) · [去掉交封闭假设的完整陈述](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Results.lean#L17) |
+| 定理 3.2 与第 4 节 · 上界 | [归纳估计](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L515) · [整数形式](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L536) · [正文的实数形式](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Results.lean#L93) |
+| 第 3 节 · 取等条件 | [单元素模式与极小支撑等价](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Minimal.lean#L15) · [最少个数](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Minimal.lean#L30) · [每步增加一个](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Minimal.lean#L50) · [仅有一个时的取等例子](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Extremizers.lean#L83) |
+| 引理 5.1 · 实秩与模式 | [矩阵分解](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Rank.lean#L90) · [秩等于稀疏度](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Rank.lean#L104) · [行与模式的等价性](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Results.lean#L75) · [不同行数](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/7f6c2a88097f75b05d77908f3eb643aa0bde0aa1/Paper/Rows.lean#L67) |
+| 推论 5.2 · 最优单向代价 | [定长二进制编码](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Communication.lean#L22) · [最小位数](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Communication.lean#L43) · [幂次界](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/7f6c2a88097f75b05d77908f3eb643aa0bde0aa1/Paper/Rows.lean#L81) · [给定秩时的最大值](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Communication.lean#L57) |
+| 第 5 节 · 交互通信 | [按位置读取数据位](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Interaction.lean#L59) · [受限读位协议](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/880ff9624510ec5dce2ce5d369d5f971bbb52b4a/Paper/Interaction.lean#L115) · [全输入双消息协议](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Interaction.lean#L74) · [同一函数的单向与双向界](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Interaction.lean#L98) |
+| 第 6 节 · 约化矩阵 | [行代表](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Reduction.lean#L61) · [无重复行](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Reduction.lean#L36) · [无零行](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Reduction.lean#L40) · [恢复原矩阵](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Reduction.lean#L80) · [秩不变](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Reduction.lean#L103) |
+| 第 6 节 · 分块递推 | [各分块的值](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Blocks.lean#L44) · [新代表的完备性](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Blocks.lean#L62) · [偶数初值](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Blocks.lean#L113) · [奇数初值](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Blocks.lean#L126) · [完整递推](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/f2a9d00fc6492bdde49be49c8d83a55b5e6585bb/Paper/Blocks.lean#L147) |
+
+两种取等证明相互独立。Goldbach 原证明先构造集合族，再实现为带符号的多项式。本文从零函数和单变量函数出发，每一层加入一个开关位和一个数据位。补充代码从布尔函数出发定义稀疏度、模式与通信矩阵，证明了同一批选择器只需 $s$ 个变量即可达到模式数上界。当 $s\ge 3$ 时，取等所需的单元素模式数也恰好最少。
+
+读位任务与全输入任务的通信量不同。在受限任务中，Bob 发送所需位置，Alice 回传一位。在任意输入上，两人各发送 $\lceil\log_2(k+1)\rceil$ 位就足够计算偶数项选择器的值。这里给出的是双向上界。
 
 ## 在本地复核
 
@@ -65,7 +75,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-[公理检查](Audit.lean)列出六个关键声明的依赖。此版本的检查结果均为命题外延、经典选择与商类型公理。官方源文件保留了原有的模块导入方式，编译器可能提示采用新模块系统。
+[公理检查](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/880ff9624510ec5dce2ce5d369d5f971bbb52b4a/Audit.lean)覆盖 47 项声明，均只依赖命题外延、经典选择与商类型公理。官方源文件保留了原有的模块导入方式，编译器可能提示采用新模块系统。
 
 若要重新编译中文论文，可使用以下命令。排版优先使用华文宋体、华文中宋和华文楷体。缺少华文宋体时使用开源 Fandol 字体。字体不同可能改变分页。
 

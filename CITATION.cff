@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "如使用本仓库中的论文或形式化证明，请注明作者、标题与所用版本。"
+message: "引用预印本请使用 Hexagon 编号 2612.09765v1。引用形式化证明请同时注明所用提交。"
 title: "布尔函数的 Möbius 模式复杂度：精确极值与单向通信复杂度"
 authors:
   - family-names: "Li"
     given-names: "Zhongshu"
     orcid: "https://orcid.org/0009-0000-8241-0182"
-version: "1.0.0"
+url: "https://hexagonmath.org/2612.09765v1"
 date-released: "2026-12-28"
 repository-code: "https://github.com/CARL-JOSEPH-LEE/mobius-patterns"
 keywords:

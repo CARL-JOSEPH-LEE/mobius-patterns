@@ -2,7 +2,9 @@
 
 **一个布尔函数只有两个可能的输出，但组成它的四个单项式，能留下七种不同的取值记录。为什么恰好是七种？**
 
-[阅读中文论文](docs/mobius-zh.pdf) · [查看排版源码](docs/mobius-zh.tex) · [查看极值定理的形式化证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L863) · [查看原猜想](https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.49/LIPIcs.STACS.2022.49.pdf#page=14)
+**Hexagon 英文预印本**　[Möbius Patterns of Boolean Functions at Fixed Sparsity](https://hexagonmath.org/2612.09765v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.09765v1)
+
+[查看极值定理的形式化证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L863) · [查看原猜想](https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.49/LIPIcs.STACS.2022.49.pdf#page=14)
 
 李忠恕 · [我们的哥德巴赫社区](https://www.goldbach.tech/)
 
@@ -44,7 +46,7 @@ $$
 
 ## 证明与正文如何对应？
 
-下表按论文顺序列出证明。Goldbach 已收录的结果链接到原始提交，补充证明链接到本仓库首次收录该声明的提交。
+下表按 [Hexagon 预印本第 1 版](https://hexagonmath.org/2612.09765v1)的章节顺序列出证明。Goldbach 已收录的结果链接到原始提交，补充证明链接到本仓库首次收录该声明的提交。
 
 | 论文位置 | Lean 证明 |
 | --- | --- |
@@ -76,12 +78,6 @@ lake env lean Audit.lean
 ~~~
 
 [公理检查](https://github.com/CARL-JOSEPH-LEE/mobius-patterns/blob/880ff9624510ec5dce2ce5d369d5f971bbb52b4a/Audit.lean)覆盖 47 项声明，均只依赖命题外延、经典选择与商类型公理。官方源文件保留了原有的模块导入方式，编译器可能提示采用新模块系统。
-
-若要重新编译中文论文，可使用以下命令。排版优先使用华文宋体、华文中宋和华文楷体。缺少华文宋体时使用开源 Fandol 字体。字体不同可能改变分页。
-
-~~~sh
-tectonic docs/mobius-zh.tex
-~~~
 
 ## 来源与致谢
 

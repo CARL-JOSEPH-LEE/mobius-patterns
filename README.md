@@ -2,7 +2,9 @@
 
 **一个布尔函数只有两个可能的输出，但组成它的四个单项式，能留下七种不同的取值记录。为什么恰好是七种？**
 
-**Hexagon 英文预印本**　[Möbius Patterns of Boolean Functions at Fixed Sparsity](https://hexagonmath.org/2612.09765v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.09765v1)
+**Hexagon 英文预印本**　[Möbius Patterns of Boolean Functions at Fixed Sparsity](https://hexagonmath.org/2612.09765v1)
+
+[Zhongshu Li](https://hexagonmath.org/users/user_abbd0e08-0f77-45cf-b74a-f015d55821b1) · 2612.09765v1 · [阅读 PDF（6 页）](https://hexagonmath.org/pdf/2612.09765v1) · [下载 LaTeX 源码](https://hexagonmath.org/src/2612.09765v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.09765v1) · [引用信息](CITATION.cff)
 
 [查看极值定理的形式化证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L863) · [查看原猜想](https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.49/LIPIcs.STACS.2022.49.pdf#page=14)
 
@@ -83,4 +85,4 @@ lake env lean Audit.lean
 
 [哥德巴赫研究题目](https://www.goldbach.tech/problems/log-rank/?lemma=L-log-rank-mobius-pattern-maximum)的[已采用证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean#L863)按原样收录，其余证明见上表。感谢哥德巴赫社区提供研究与验证平台。OpenAI Codex 参与研究、形式化和写作。
 
-代码使用 [Apache 2.0 许可证](LICENSE)，论文与源码的权利说明见[来源声明](NOTICE)。
+预印本于 2026 年 12 月 28 日在 Hexagon 公开，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。仓库代码采用 [Apache 2.0](LICENSE) 许可。引用形式化证明时请注明所用的提交哈希，原始证明的出处见[来源声明](NOTICE)。

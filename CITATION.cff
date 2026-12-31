@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "引用预印本请使用 Hexagon 编号 2612.09765v1。引用形式化证明请同时注明所用提交。"
-title: "布尔函数的 Möbius 模式复杂度：精确极值与单向通信复杂度"
+type: software
+title: "Möbius Patterns of Boolean Functions at Fixed Sparsity"
 authors:
   - family-names: "Li"
     given-names: "Zhongshu"
@@ -8,8 +9,24 @@ authors:
 url: "https://hexagonmath.org/2612.09765v1"
 date-released: "2026-12-28"
 repository-code: "https://github.com/CARL-JOSEPH-LEE/mobius-patterns"
+license: Apache-2.0
 keywords:
   - 布尔函数
   - 组合数学
   - 通信复杂度
   - 形式化证明
+preferred-citation:
+  type: report
+  title: "Möbius Patterns of Boolean Functions at Fixed Sparsity"
+  authors:
+    - family-names: Li
+      given-names: Zhongshu
+      orcid: "https://orcid.org/0009-0000-8241-0182"
+  year: 2026
+  date-published: "2026-12-28"
+  institution:
+    name: "Hexagon"
+  number: "2612.09765v1"
+  url: "https://hexagonmath.org/2612.09765v1"
+  license: CC-BY-4.0
+  notes: "Hexagon preprint, version 1. Lean 4 proofs are available in the accompanying repository."

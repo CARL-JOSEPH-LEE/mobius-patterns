@@ -1,4 +1,9 @@
-import Paper.Communication
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Communication
+
+@[expose] public section
 
 /-! The even selectors, indexing and a protocol with Bob speaking first.
 We use zero-based positions. The sentinel k means "no zero switch" in

@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Möbius Patterns of Boolean Functions at Fixed Sparsity
+  description: For a Boolean function of arbitrary finite dimension, record the values of all nonzero
+    monomials in its real multilinear expansion. If the expansion has s terms, the exact maximum number
+    of different records is 2^⌈s/2⌉ + 2^⌊s/2⌋ − 1. Its logarithm thus grows linearly in s, refuting the
+    proposed power saving.
+  authors:
+  - Zhongshu Li
+  license: Apache-2.0
+  responsible_maintainers:
+  - Zhongshu Li
+classification:
+  arxiv:
+  - cs.CC
+  - math.CO
+  msc2020:
+  - 05D05
+  - 68Q17
+sources:
+- title: Möbius Patterns of Boolean Functions at Fixed Sparsity
+  authors:
+  - Zhongshu Li
+  id: https://hexagonmath.org/2612.09765v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+  note: Versioned preprint presenting this result. Parts of the formal development preceded the preprint.
+- title: Mande, Sanyal and Sherif, STACS 2022, Conjecture 4.5
+  id: https://doi.org/10.4230/LIPIcs.STACS.2022.49
+  relationship: background
+  note: The pattern conjecture, numbered 4.7 in the longer version.
+- title: Haemers and Peeters, 2012
+  id: https://emis.de/ft/34073
+  relationship: background
+  note: Earlier constructions and bounds for related symmetric binary matrices. Section 6 of the preprint
+    compares the settings.
+related_formalizations:
+- id: https://github.com/CARL-JOSEPH-LEE/mobius-patterns/tree/b3df1cb79285db0425d144b272730e5732f95771
+  relationship: adapts
+  note: The paper repository at its pre-migration revision. This branch uses Lean modules and supplies
+    the independent comparison interface.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/0cf8095332bd25ec148072031d26039e97617d3f/lean/Conjectures/LogRank/MobiusPatternMaximum.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+status:
+  scope: An input is its subset of positive coordinates. Patterns are the sets of active terms. Nonzero
+    weights and distinct supports are required on the index set S, and the empty support counts when present.
+    The equivalence characterizes every integer upper bound, hence sharpness. It addresses the pattern
+    conjecture, leaving the general two-way log-rank conjecture outside the claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: Codex and Lean 4
+    tool_setup: AI-assisted research, Lean implementation, revision, statement transcription and compilation
+      checks using Mathlib.
+    prompting_notes: Develop and check the mathematical argument, then align each public statement with
+      the pinned source.
+  notes: The author directed the project. OpenAI Codex contributed substantially to mathematical research,
+    formal proofs, manuscript preparation and review. Exact model versions and costs across sessions were
+    not tracked here.
+fidelity:
+  divergences: An input is its subset of positive coordinates. Patterns are the sets of active terms.
+    Nonzero weights and distinct supports are required on the index set S, and the empty support counts
+    when present. The equivalence characterizes every integer upper bound, hence sharpness. It addresses
+    the pattern conjecture, leaving the general two-way log-rank conjecture outside the claim.
+review:
+  status: self-assessed
+  notes: Checked against the linked Lean statements and the preprint with AI assistance. No independent
+    human certification of the full correspondence is claimed.
+alignment:
+  namespace: Registry
+  statements:
+  - source: Theorem 1.1
+    lean: Registry.pattern_bound
+    module: Solution
+    status: proved
+    note: A nonnegative integer n bounds every pattern count at sparsity s exactly when it is at least
+      the sum of the two adjacent half-powers of two minus one. P T is the set of active monomial indices
+      at input T.
+acknowledgements: Our Goldbach Community, the Lean and Mathlib contributors, and the authors and contributors
+  credited in the paper and NOTICE.

@@ -1,6 +1,11 @@
-import Paper.Results
-import Paper.Interaction
-import Paper.Blocks
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Results
+public import Paper.Interaction
+public import Paper.Blocks
+
+@[expose] public section
 
 /-! Run with `lake env lean Audit.lean`. All claims refer to the original
 Goldbach file or to the canonical real expansion of the supplied function. -/

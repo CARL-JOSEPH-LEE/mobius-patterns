@@ -1,3 +1,10 @@
+Palomar edition of mobius-patterns
+
+The historical notice below describes the original sources at b3df1cb79285db0425d144b272730e5732f95771.
+The Lean files in this edition have been adapted to the Lean module system.
+Historical hashes and byte-for-byte statements refer to the pre-migration sources.
+All original credits remain in force. Challenge and Solution are new comparison modules.
+
 Möbius 模式复杂度
 李忠恕（Zhongshu Li），2026 年。研究、形式化与写作有 OpenAI Codex 协助。
 

@@ -1,4 +1,9 @@
-import Paper.Communication
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Communication
+
+@[expose] public section
 
 /-! Statements in the notation of the paper. In particular the interval
 lemma does not need an assumption of intersection closure. -/

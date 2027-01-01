@@ -1,4 +1,9 @@
-import Paper.Rows
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Rows
+
+@[expose] public section
 
 /-! Sections 1 and 5. Real multilinear expansions on the entire Boolean
 cube, with no restrictions on the constant term or the number of variables.

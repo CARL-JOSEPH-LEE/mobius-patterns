@@ -1,4 +1,9 @@
-import Conjectures.LogRank.MobiusPatternMaximum
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.LogRank.MobiusPatternMaximum
+
+@[expose] public section
 
 /-! Distinct rows of a full AND matrix. The separation argument uses only
 injectivity of the monomials and nonvanishing of their coefficients. -/

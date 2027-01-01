@@ -1,5 +1,10 @@
-import Paper.Reduction
-import Paper.Minimal
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Reduction
+public import Paper.Minimal
+
+@[expose] public section
 
 /-! The Haemers–Peeters block recurrence on the actual reduced matrix.
 The indices are two copies of R, then a data row, then a terminal row. -/

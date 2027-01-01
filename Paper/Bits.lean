@@ -1,4 +1,9 @@
-import Paper.Rank
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Rank
+
+@[expose] public section
 
 /-! A fresh variable is the new element of an option type. Coefficients
 are recovered by uniqueness of the expansion, not stipulated. -/

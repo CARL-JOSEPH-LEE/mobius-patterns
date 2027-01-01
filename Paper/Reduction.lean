@@ -1,4 +1,9 @@
-import Paper.Rank
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Rank
+
+@[expose] public section
 
 /-! Section 6. Keeping one representative of each nonzero row, with the
 same columns, preserves the rank and keeps the remaining rows distinct. -/

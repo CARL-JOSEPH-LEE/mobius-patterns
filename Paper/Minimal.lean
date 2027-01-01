@@ -1,4 +1,9 @@
-import Paper.Selector
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Selector
+
+@[expose] public section
 
 /-! Section 3. Singletons, minimal supports and sharpness for one singleton. -/
 

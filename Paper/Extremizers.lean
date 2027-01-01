@@ -1,5 +1,10 @@
-import Paper.Minimal
-import Paper.Refutation
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Minimal
+public import Paper.Refutation
+
+@[expose] public section
 
 /-! Explicit extremizers on exactly s variables. The recursion produces
 signed coefficients and the fewest possible singletons for s ≥ 3. -/

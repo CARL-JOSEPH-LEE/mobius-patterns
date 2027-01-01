@@ -1,4 +1,9 @@
-import Paper.Bits
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Bits
+
+@[expose] public section
 
 /-! Section 2. The selector with fresh switch z and data bit v.
 The two prefix words 00 and 11 carry the old patterns; 10 is new. -/

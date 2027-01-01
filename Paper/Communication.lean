@@ -1,4 +1,9 @@
-import Paper.Extremizers
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Extremizers
+
+@[expose] public section
 
 /-! Section 5. Fixed-length binary messages, with explicit encoders and decoders. -/
 
